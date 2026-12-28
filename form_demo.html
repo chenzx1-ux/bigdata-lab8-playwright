@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Playwright 表单交互练习</title>
+  <style>
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f5f7fa; margin: 0; padding: 36px; }
+    .box { width: 520px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 28px 40px; box-shadow: 0 4px 18px rgba(0, 0, 0, .08); }
+    h1 { font-size: 22px; margin: 0 0 18px; color: #1f2937; }
+    .row { margin: 16px 0; }
+    label { display: block; margin-bottom: 6px; color: #333; font-size: 14px; }
+    input[type=text], select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    #submit { margin-top: 12px; padding: 10px 26px; border: none; border-radius: 6px; background: #3b82f6; color: #fff; font-size: 15px; cursor: pointer; transition: all .2s; }
+    #submit:hover { background: #2563eb; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(37, 99, 235, .35); }
+    #result { margin-top: 16px; padding: 12px; border-radius: 6px; background: #eef6ff; color: #1d4ed8; min-height: 22px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Playwright 表单交互练习</h1>
+    <form id="user-form">
+      <div class="row">
+        <label for="username">用户名</label>
+        <input type="text" id="username" placeholder="请输入用户名">
+      </div>
+      <div class="row">
+        <label for="city">城市</label>
+        <select id="city">
+          <option value="beijing">北京</option>
+          <option value="shanghai">上海</option>
+          <option value="guangzhou">广州</option>
+        </select>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="agreement"> 我已阅读并同意协议</label>
+      </div>
+      <button type="submit" id="submit">提交</button>
+      <p id="result"></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("user-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("username").value.trim();
+      const citySelect = document.getElementById("city");
+      const city = citySelect.options[citySelect.selectedIndex].text;
+      const agreed = document.getElementById("agreement").checked;
+      const result = document.getElementById("result");
+
+      if (!name) {
+        result.textContent = "提交失败：用户名不能为空";
+        return;
+      }
+      if (!agreed) {
+        result.textContent = "提交失败：请先同意协议";
+        return;
+      }
+      result.textContent = `提交成功：用户名=${name}，城市=${city}，已同意协议`;
+    });
+  </script>
+</body>
+</html>
